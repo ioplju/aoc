@@ -1,0 +1,13 @@
+[workspace]
+authors = ["ioplju <108528475+ioplju@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "advent_of_code"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+
+[activation.env]
+PYTHONPATH = "$PIXI_PROJECT_ROOT"
