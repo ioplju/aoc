@@ -4,3 +4,7 @@
 
 # aoc input files
 *.in
+
+# python
+__pycache__/
+*.pyc
