@@ -8,6 +8,7 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
+python = ">=3.14"
 
 [activation.env]
 PYTHONPATH = "$PIXI_PROJECT_ROOT"
