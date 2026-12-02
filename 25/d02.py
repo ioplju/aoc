@@ -83,7 +83,8 @@ if __name__ == "__main__":
     DAY = "02"
     with Path(__file__).with_name(f"d{DAY}.in").open() as f:
         ranges: list[tuple[int, int]] = [
-            tuple(map(int, range_.split("-"))) for range_ in f.read().rstrip("\n").split(",")
+            (int(start), int(stop))
+            for start, stop in (range_.split("-") for range_ in f.read().rstrip("\n").split(","))
         ]
 
     print(f"----- Day {DAY} -----")
