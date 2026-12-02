@@ -10,8 +10,8 @@ THINGS_COUNT = 3
 def part1(ids: list[int]) -> int:
     """
     Complexity:
-        - time: O(n)
-        - space: O(n)
+        - time: O(i)
+        - space: O(i)
     """
     counter = Counter(ids)
     assert len(counter) >= THINGS_COUNT
@@ -21,8 +21,8 @@ def part1(ids: list[int]) -> int:
 def part2(ids: list[int]) -> int:
     """
     Complexity:
-        - time: O(n)
-        - space: O(n)
+        - time: O(i)
+        - space: O(i)
     """
     counter = Counter(ids)
     assert len(counter) >= THINGS_COUNT
