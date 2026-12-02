@@ -26,11 +26,11 @@ from tools.common import primes_until
 sys.setrecursionlimit(1_000_000_000)
 
 
-def part1():
+def part1(a):
     pass
 
 
-def part2():
+def part2(a):
     pass
 
 
