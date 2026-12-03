@@ -7,16 +7,34 @@ from tools.tools import time_print_results
 def invalid_ids(start: int, stop: int, *, repeated_twice_only: bool = False) -> list[int]:
     """
     Complexity:
-        - time: O(sqrt(stop) log(stop)) (iteration over h, integer stringifying)
-        - space: O(sqrt(stop))
+        - notation
+            - La/Lo = log start/stop
+            - R = stop - start
+            - d = divisor
+        - time: O(sqrt(R) Lo^2 log log Lo)
+            - primes_until: O(Lo log log Lo) time, O(Lo / log Lo) space
+            - count of (d, l) pairs:
+                - `sum_over_d (Lo - La)/d + 1 ~= sum_over_d Lo/d`
+                - `= Lo sum_over_primes_le_Lo 1/p = O(Lo log log Lo)` (Mertens 2nd theorem)
+            - h_start and h_stop calculation cost O(Lo)
+            - count C of h for a given pair:
+                - since h has a length of `p := pattern_len`, `C <= 9*10^(p-1) < 10^p`
+                - the target associated to h is `h r`
+                    - with `r = (10^(pd) - 1) / (10^p - 1) = 10^0 + .. + 10^(p(d-1))`
+                    - so `r >= 10^(p(d-1))` which is also the step between 2 consecutive targets
+                    - since `h r in [start; stop]`, `C <= R/r + 1`
+                - so `C <= min(10^p, R/10^(p(d-1)) + 1) <= min(10^p, R/10^(p(d-1))) + 1`
+                - one bound grows with p while the other shrink and they meet in `R = 10^(pd)`
+                - so `C <= R^(1/d) + 1 <= sqrt(R) + 1`
+            - the int/str conversion cost:`O(Lo)`
+        - space: O(sqrt(R) Lo log log Lo)
+            - which is the size of the output too
     """
     start_str = str(start)
     stop_str = str(stop)
     targets: list[int] = []
 
-    primes = (
-        [2] if repeated_twice_only else primes_until(len(stop_str))
-    )  # O((log n) log log log n) time, O(log n) space
+    primes = [2] if repeated_twice_only else primes_until(len(stop_str))
     for divisor in primes:
         min_len = len(start_str) + (
             divisor - (len(start_str) % divisor) if len(start_str) % divisor != 0 else 0
@@ -54,8 +72,8 @@ def invalid_ids(start: int, stop: int, *, repeated_twice_only: bool = False) -> 
 def part1(ranges: list[tuple[int, int]]) -> int:
     """
     Complexity:
-        - time: O(r sqrt(stop) log(stop))
-        - space: O(sqrt(stop))
+        - time: O(r sqrt(stop - start) log(stop)^2)
+        - space: O(sqrt(stop - start) log stop)
     """
     t = 0
     for r in ranges:
@@ -68,8 +86,8 @@ def part1(ranges: list[tuple[int, int]]) -> int:
 def part2(ranges: list[tuple[int, int]]) -> int:
     """
     Complexity:
-        - time: O(r sqrt(stop) log(stop))
-        - space: O(sqrt(stop))
+        - time: O(r sqrt(stop - start) log(stop)^2 log log log stop)
+        - space: O(sqrt(stop - start) log(stop) log log log stop)
     """
     t = 0
     for r in ranges:
