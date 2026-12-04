@@ -7,7 +7,8 @@ from tools.tools import time_print_results
 
 THINGS_COUNT = 3
 
-def part1(ids: list[int]) -> int:
+
+def solve(ids: list[int]) -> tuple[int, int]:
     """
     Complexity:
         - time: O(i)
@@ -15,18 +16,9 @@ def part1(ids: list[int]) -> int:
     """
     counter = Counter(ids)
     assert len(counter) >= THINGS_COUNT
-    return prod(entry[0] for entry in counter.most_common(THINGS_COUNT))
-
-
-def part2(ids: list[int]) -> int:
-    """
-    Complexity:
-        - time: O(i)
-        - space: O(i)
-    """
-    counter = Counter(ids)
-    assert len(counter) >= THINGS_COUNT
-    return prod(nsmallest(THINGS_COUNT, counter, key=lambda k: counter[k]))
+    return prod(entry[0] for entry in counter.most_common(THINGS_COUNT)), prod(
+        nsmallest(THINGS_COUNT, counter, key=lambda k: counter[k])
+    )
 
 
 if __name__ == "__main__":
@@ -35,5 +27,4 @@ if __name__ == "__main__":
         nums = [int(line) for line in f]
 
     print(f"----- Day {DAY} -----")
-    time_print_results("Part 1", part1, nums)
-    time_print_results("Part 2", part2, nums)
+    time_print_results("Part 1 and 2", solve, nums)
