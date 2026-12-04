@@ -5,7 +5,7 @@ REPEAT_COUNT = 20
 
 
 def time_print_results(description: str, solver: Callable[..., Any], *args: Any) -> None:
-    elapsed_ms = 0
+    elapsed_ms = 0.0
     res: Any = None
     for _ in range(REPEAT_COUNT):
         start = perf_counter()
