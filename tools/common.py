@@ -31,3 +31,64 @@ def primes_until(n: int) -> list[int]:
             del composite2prime[p_candidate]
         p_candidate += 1
     return primes
+
+
+class UnionFind:
+    """
+    Union-Find structure with path compression and union by size.
+
+    Space complexity: O(n)
+    """
+
+    def __init__(self, n: int):
+        self.parents: list[int] = list(range(n))
+        self.sizes: list[int] = [1] * n  # a merged node has a size of 0
+        self.is_merged: bool = n <= 1  # all elements are in one tree
+
+    def find(self, i: int) -> int:
+        """
+        Complexity:
+            - time: O(alpha(n)) amortized (inverse Ackermann function)
+            - space: O(1)
+        """
+        current = i
+        while current != self.parents[current]:
+            current = self.parents[current]
+
+        root = current
+        current = i
+        while current != root:
+            next_ = self.parents[current]
+            self.parents[current] = root
+            current = next_
+
+        return root
+
+    def union(self, i: int, j: int) -> bool:
+        """
+        Union the trees containing respectively i and j.
+
+        Returns whether or not a union has been done.
+
+        Complexity:
+            - time: O(alpha(n)) amortized (inverse Ackermann function)
+            - space: O(1)
+        """
+        if self.is_merged:
+            return False
+
+        root_i, root_j = self.find(i), self.find(j)
+
+        if root_i == root_j:
+            return False
+
+        # attach the smaller tree to the larger tree
+        if self.sizes[root_i] < self.sizes[root_j]:
+            root_i, root_j = root_j, root_i
+        self.parents[root_j] = root_i
+        self.sizes[root_i] += self.sizes[root_j]
+        self.sizes[root_j] = 0
+
+        if self.sizes[root_i] == len(self.sizes):
+            self.is_merged = True
+        return True

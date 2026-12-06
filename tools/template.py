@@ -21,7 +21,7 @@ from itertools import (
 from math import *
 from pathlib import Path
 from tools.tools import time_print_results
-from tools.common import primes_until
+from tools.common import primes_until, UnionFind
 
 sys.setrecursionlimit(1_000_000_000)
 
