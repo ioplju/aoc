@@ -45,6 +45,10 @@ def part1_sparse(sparse_map: list[list[int]]) -> int:
     return count
 
 
+# TODO: part 1 alternative version using one bitmask per row (popcount of
+# `top & (top >> k) & bottom & (bottom >> k)` for each square side k)
+
+
 def part2(map_: list[list[bool]]) -> int:
     """
     Complexity:

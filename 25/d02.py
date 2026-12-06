@@ -69,6 +69,10 @@ def invalid_ids(start: int, stop: int, *, repeated_twice_only: bool = False) -> 
     return list(set(targets))  # keep unique targets (111111 edge case)
 
 
+# TODO: alternative version using closed forms: for each digit length, sum the repeated patterns
+# as an arithmetic series and use inclusion-exclusion over the prime divisors of the length
+
+
 def part1(ranges: list[tuple[int, int]]) -> int:
     """
     Complexity:

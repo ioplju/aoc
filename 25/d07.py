@@ -36,6 +36,10 @@ def solve(splitters: list[list[bool]], entry: int) -> tuple[int, int]:
     return split_count, sum(count for _, count in beams)
 
 
+# TODO: alternative version using a memoized DFS which jumps to the next splitter of a column
+# (bisect on the splitter rows of each column): O(s log s) with s the number of splitters
+
+
 if __name__ == "__main__":
     DAY = "07"
     with Path(__file__).with_name(f"d{DAY}.in").open() as f:

@@ -46,6 +46,10 @@ def part1(rolls: list[list[bool]]):
     )
 
 
+# TODO: part 1 alternative version counting the neighbors of all cells at once with bit-sliced
+# adders on one bitmask per row: O(n m / w) with w the word size
+
+
 def part2(rolls: list[list[bool]]):
     """
     Complexity:
