@@ -3,7 +3,7 @@ def primes_until(n: int) -> list[int]:
     Complexity:
         - time: O(n log log n)
             - each multiple of p between p*p and n is moved `int(n/p) - p + 1`
-            - we sum `n / p` over $p < sqrt n`
+            - we sum `n / p` over `p < sqrt n`
                 - `n * sum_over_p(1/p) = O(n log log sqrt n) = O(n log log n)` (Mertens 2nd theorem)
             - we sum `-p` over `p < sqrt n`
                 - `sum_over_p p = O(n / log n)` (using the density `1 / ln x` around x of the primes)
@@ -25,7 +25,7 @@ def primes_until(n: int) -> list[int]:
             for p in composite2prime[p_candidate]:
                 # register new composite numbers before deleting the current entry
                 # do it only for at most n
-                if (p + p_candidate > n):
+                if p + p_candidate > n:
                     continue
                 composite2prime.setdefault(p + p_candidate, []).append(p)
             del composite2prime[p_candidate]
