@@ -2,8 +2,6 @@ from pathlib import Path
 
 from tools.tools import time_print_results
 
-THRESHOLD = 4
-
 
 def get_neighbors(matrix: list[list[int]], i: int, j: int) -> list[tuple[int, int]]:
     neighbors: list[tuple[int, int]] = []
@@ -31,7 +29,7 @@ def adjacency_count(matrix: list[list[bool]]) -> list[list[int]]:
     return adj
 
 
-def part1(rolls: list[list[bool]]):
+def part1(rolls: list[list[bool]], threshold: int):
     """
     Complexity:
         - time: O(nm)
@@ -42,7 +40,7 @@ def part1(rolls: list[list[bool]]):
         1
         for i in range(len(rolls))
         for j in range(len(rolls[0]))
-        if rolls[i][j] and adj[i][j] < THRESHOLD
+        if rolls[i][j] and adj[i][j] < threshold
     )
 
 
@@ -50,7 +48,7 @@ def part1(rolls: list[list[bool]]):
 # adders on one bitmask per row: O(n m / w) with w the word size
 
 
-def part2(rolls: list[list[bool]]):
+def part2(rolls: list[list[bool]], threshold: int):
     """
     Complexity:
         - time: O(nm)
@@ -65,12 +63,12 @@ def part2(rolls: list[list[bool]]):
         (i, j)
         for i in range(len(rolls))
         for j in range(len(rolls[0]))
-        if rolls[i][j] and adj[i][j] < THRESHOLD
+        if rolls[i][j] and adj[i][j] < threshold
     ]
 
     while todo:
         i, j = todo.pop()
-        if rolls[i][j] and adj[i][j] < THRESHOLD:
+        if rolls[i][j] and adj[i][j] < threshold:
             removed_count += 1
             rolls[i][j] = False
             neighbors = get_neighbors(adj, i, j)
@@ -87,6 +85,8 @@ if __name__ == "__main__":
     with Path(__file__).with_name(f"d{DAY}.in").open() as f:
         rolls: list[list[bool]] = [[c == "@" for c in line.rstrip("\n")] for line in f]
 
+    THRESHOLD = 4
+
     print(f"----- Day {DAY} -----")
-    time_print_results("Part 1", part1, rolls)
-    time_print_results("Part 2", part2, rolls)
+    time_print_results("Part 1", part1, rolls, THRESHOLD)
+    time_print_results("Part 2", part2, rolls, THRESHOLD)
