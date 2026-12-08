@@ -28,7 +28,7 @@ def solve(seed: str, start: int, length: int):
             - repeating halving => log
         - space: O(l)
     """
-    pos_solved: list[int] = []
+    pos_solved: list[int] = [0] * length
     for i in range(length):
         pos = start + i  # WARN: 1-indexed
         while pos > len(seed):
@@ -42,7 +42,7 @@ def solve(seed: str, start: int, length: int):
             )
             pos_in_expansion = pos - length_at_last_expansion + last_expansion_step_size
             pos = 2 * last_expansion_step_size - pos_in_expansion
-        pos_solved.append(pos - 1)  # 1 to 0-indexed
+        pos_solved[i] = pos - 1  # 1 to 0-indexed
     return "".join(seed[i] for i in pos_solved)
 
 
