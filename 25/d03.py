@@ -45,6 +45,7 @@ def select_digits(digits: list[int], count_to_keep: int) -> int:
             stack.append(d)
         else:
             drops_allowed -= 1
+    # TODO: use reduce
     return sum(d * 10**i for i, d in enumerate(reversed(stack)))
 
 

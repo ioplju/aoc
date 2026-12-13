@@ -61,6 +61,7 @@ def part2(map_: list[list[bool]]) -> int:
         for j in range(len(map_[0]) - 1):
             if not map_[i][j]:
                 continue
+            # TODO: smarter bounds ?
             for di in range(len(map_) - i):
                 for dj in range(1, len(map_[0]) - j):
                     x1, y1 = i + di, j + dj
@@ -84,6 +85,7 @@ def part2_sparse(coords: set[tuple[int, int]]) -> int:
             - with t the number of trees on the map
         - space: O(1)
     """
+    # TODO: sort by xb (t log t) + early exit
     count = 0
     for xa, ya in coords:
         for xb, yb in coords:

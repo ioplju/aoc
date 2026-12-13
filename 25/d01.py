@@ -24,6 +24,7 @@ def solve(rotations: list[int], start: int, size: int) -> tuple[int, int]:
             through_zero_count -= 1
     return zero_count, through_zero_count
 
+# TODO: closed form ?
 
 if __name__ == "__main__":
     DAY = "01"

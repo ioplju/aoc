@@ -28,6 +28,7 @@ def adjacency_count(matrix: list[list[bool]]) -> list[list[int]]:
                     adj[x][y] += 1
     return adj
 
+# TODO: padded flat grid -> simple neighbor offsets
 
 def part1(rolls: list[list[bool]], threshold: int):
     """

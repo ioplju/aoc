@@ -34,6 +34,7 @@ def invalid_ids(start: int, stop: int, *, repeated_twice_only: bool = False) -> 
     stop_str = str(stop)
     targets: list[int] = []
 
+    # TODO: cache it
     primes = [2] if repeated_twice_only else primes_until(len(stop_str))
     for divisor in primes:
         min_len = len(start_str) + (

@@ -38,6 +38,9 @@ def part2(instructions: list[int], pattern: str) -> int:
     return d
 
 
+# TODO: closed form ?
+
+
 if __name__ == "__main__":
     DAY = "02"
     PATTERN = "roygbv"
