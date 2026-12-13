@@ -125,14 +125,10 @@ def part2_c(positions: list[tuple[int, int, int]]) -> int:
         unprocessed.remove(cur_pos)
         if cost > heaviest[0]:
             heaviest = (cost, cur_pos, cur_neighbor)
-        for pos2 in range(len(positions)):
-            if pos2 not in unprocessed:
-                continue
-            cost2 = (
-                (positions[cur_pos][0] - positions[pos2][0]) ** 2
-                + (positions[cur_pos][1] - positions[pos2][1]) ** 2
-                + (positions[cur_pos][2] - positions[pos2][2]) ** 2
-            )
+        x1, y1, z1 = positions[cur_pos]
+        for pos2 in unprocessed:
+            x2, y2, z2 = positions[pos2]
+            cost2 = (x1 - x2) ** 2 + (y1 - y2) ** 2 + (z1 - z2) ** 2
             if cost2 < best_cost[pos2]:
                 best_cost[pos2] = cost2
                 heappush(best_costs_edges, (cost2, pos2, cur_pos))
