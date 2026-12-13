@@ -37,7 +37,7 @@ def part1(ranges: list[tuple[int, int]], ids: list[int]) -> int:
 
     count = 0
     for id_ in ids:  # O(i)
-        # first index where haystacks[i][0] > n
+        # first index where ranges[i][0] > n
         idx_r = bisect_right(ranges, id_, key=lambda x: x[0])  # O(log r)
         if not idx_r:  # < to the start of the lowest range
             continue
