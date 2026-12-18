@@ -10,7 +10,7 @@ This repo contains my hand-typed AoC solutions. I focus on:
 |---|---|
 | BFS | [26d05](26/d05.py) (state-space search), [26d06](26/d06.py) |
 | binary search | [25d05](25/d05.py), [26d03](26/d03.py) (p1) |
-| closed form | [26d08](26/d08.py) |
+| closed form |[26d02](26/d02.py), [26d08](26/d08.py) |
 | counting, hash map | [26d01](26/d01.py), [26d02](26/d02.py) |
 | data manipulation | [25d06](25/d06.py) |
 | dynamic programming | [25d07](25/d07.py) |

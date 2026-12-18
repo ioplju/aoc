@@ -27,18 +27,32 @@ def part2(instructions: list[int], pattern: str) -> int:
         - space: O(p)
     """
     counter = Counter(instructions)
-    d = 0
-    pos = len(pattern)  # we consider "r" as the end of the pattern for easier calculations
+    # we consider "r" as the end of the pattern for convenience
+    counter[len(pattern)] = counter[0]
+    del counter[0]
+
+    dist = 0
+    pos = len(pattern)
     for p_idx in range(len(pattern), 0, -1):
-        count = counter[0 if p_idx == len(pattern) else p_idx]  # "r" is stored as 0
-        if not count:
-            continue
-        d += len(pattern) * count - (pos - p_idx)
-        pos = p_idx
-    return d
+        count = counter[p_idx]
+        if count:
+            dist += len(pattern) * count - (pos - p_idx)
+            pos = p_idx
+    return dist
 
 
-# TODO: closed form ?
+def part2_alt(instructions: list[int], pattern: str) -> int:
+    """
+    Same idea using a closed-form formula.
+
+    Complexity:
+        - time: O(i)
+        - space: O(1)
+    """
+    return len(pattern) * (len(instructions) - 1) + min(
+        filter(None, instructions),
+        default=len(pattern),
+    )
 
 
 if __name__ == "__main__":
@@ -50,3 +64,4 @@ if __name__ == "__main__":
     print(f"----- Day {DAY} -----")
     time_print_results("Part 1", part1, nums, PATTERN)
     time_print_results("Part 2", part2, nums, PATTERN)
+    time_print_results("Part 2, closed-form", part2_alt, nums, PATTERN)
