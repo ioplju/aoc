@@ -1,4 +1,5 @@
 from bisect import bisect_left
+from functools import reduce
 from itertools import islice
 from pathlib import Path
 
@@ -23,6 +24,27 @@ def part1(map_: list[list[bool]]) -> int:
     return count
 
 
+def part1_bitmap(bitmap: list[int], row_size: int) -> int:
+    """
+    Same as part1 but uses a bitmap.
+
+    Complexity:
+        - time: O(b^2 r/w)
+            - with w the computer word size
+        - space: O(1)
+    """
+    count = 0
+    for side_len in range(1, min(len(bitmap), row_size)):
+        for start_row_idx in range(len(bitmap) - side_len):
+            count += (
+                bitmap[start_row_idx]
+                & (bitmap[start_row_idx] >> side_len)
+                & bitmap[start_row_idx + side_len]
+                & (bitmap[start_row_idx + side_len] >> side_len)
+            ).bit_count()
+    return count
+
+
 def part1_sparse(sparse_map: list[list[int]]) -> int:
     """
     Complexity:
@@ -44,10 +66,6 @@ def part1_sparse(sparse_map: list[list[int]]) -> int:
                 if right < len(below_row) and below_row[right] == row[b]:
                     count += 1
     return count
-
-
-# TODO: part 1 alternative version using one bitmask per row (popcount of
-# `top & (top >> k) & bottom & (bottom >> k)` for each square side k)
 
 
 def part2(map_: list[list[bool]]) -> int:
@@ -99,11 +117,13 @@ if __name__ == "__main__":
     DAY = "03"
     with Path(__file__).with_name(f"d{DAY}.in").open() as f:
         map_ = [[c == "#" for c in line.rstrip()] for line in f]
+    bitmap = [reduce(lambda acc, b: acc * 2 + b, row, 0) for row in map_]
     sparse_map = [[j for j, pos in enumerate(row) if pos] for row in map_]
     coords = {(i, j) for i, row in enumerate(sparse_map) for j in row}
 
     print(f"----- Day {DAY} -----")
     time_print_results("Part 1", part1, map_)
+    time_print_results("Part 1 alt using bit operations", part1_bitmap, bitmap, len(map_[0]))
     time_print_results("Part 1 alt for sparse inputs", part1_sparse, sparse_map)
     time_print_results("Part 2", part2, map_)
     time_print_results("Part 2 alt for sparse inputs", part2_sparse, coords)

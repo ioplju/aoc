@@ -10,14 +10,15 @@ This repo contains my hand-typed AoC solutions. I focus on:
 |---|---|
 | BFS | [26d05](26/d05.py) (state-space search), [26d06](26/d06.py) |
 | binary search | [25d05](25/d05.py), [26d03](26/d03.py) (p1) |
-| closed form |[26d02](26/d02.py), [26d08](26/d08.py) |
+| bit manipulation | [26d03](26/d03.py) (p1) |
+| closed form | [26d02](26/d02.py), [26d08](26/d08.py) |
 | counting, hash map | [26d01](26/d01.py), [26d02](26/d02.py) |
 | data manipulation | [25d06](25/d06.py) |
 | dynamic programming | [25d07](25/d07.py) |
 | geometry | [26d03](26/d03.py), [26d06](26/d06.py) (p2, symmetries) |
 | graphs | [25d04](25/d04.py) (peeling), [25d08](25/d08.py), [26d06](26/d06.py) |
-| greedy | [25d03](25/d03.py), [26d03](26/d03.py) |
-| grid | [25d04](25/d04.py), [26d06](26/d06.py) |
+| greedy | [25d03](25/d03.py) |
+| grid | [25d04](25/d04.py), [26d03](26/d03.py), [26d06](26/d06.py) |
 | hash set | [26d03](26/d03.py) |
 | heap | [25d08](25/d08.py), [26d01](26/d01.py) (top-k) |
 | intervals | [25d05](25/d05.py) |
