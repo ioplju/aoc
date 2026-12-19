@@ -1,4 +1,5 @@
 from bisect import bisect_left
+from itertools import islice
 from pathlib import Path
 
 from tools.tools import time_print_results
@@ -61,18 +62,13 @@ def part2(map_: list[list[bool]]) -> int:
         for j in range(len(map_[0]) - 1):
             if not map_[i][j]:
                 continue
-            # TODO: smarter bounds ?
-            for di in range(len(map_) - i):
-                for dj in range(1, len(map_[0]) - j):
+            for di in range(min(len(map_) - i, j + 1)):
+                for dj in range(1, min(len(map_[0]) - j, len(map_) - i - di)):
                     x1, y1 = i + di, j + dj
                     if not map_[x1][y1]:
                         continue
                     x2, y2 = x1 + dj, y1 - di  # bottom point
                     x3, y3 = i + dj, j - di  # left point
-                    if (
-                        x2 >= len(map_) or y3 < 0
-                    ):  # bottom/left point not too far at the bottom/left
-                        continue
                     if map_[x2][y2] and map_[x3][y3]:
                         count += 1
     return count
@@ -81,18 +77,20 @@ def part2(map_: list[list[bool]]) -> int:
 def part2_sparse(coords: set[tuple[int, int]]) -> int:
     """
     Complexity:
+        - notation
+            - t: the number of trees on the map
         - time: O(t^2)
-            - with t the number of trees on the map
-        - space: O(1)
+        - space: O(t)
     """
-    # TODO: sort by xb (t log t) + early exit
+    coords_s = sorted(coords)
     count = 0
-    for xa, ya in coords:
-        for xb, yb in coords:
-            dx, dy = xb - xa, yb - ya
-            if dx < 0 or dy <= 0:
-                continue
-            if (xa + dy, ya - dx) in coords and (xb + dy, yb - dx) in coords:
+    for i, (xa, ya) in enumerate(coords_s):
+        for xb, yb in islice(coords_s, i + 1, None):
+            dx = xb - xa
+            if dx > ya:
+                break
+            dy = yb - ya
+            if dy > 0 and (xa + dy, ya - dx) in coords and (xb + dy, yb - dx) in coords:
                 count += 1
     return count
 
